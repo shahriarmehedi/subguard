@@ -1,0 +1,28 @@
+project_id = "aqbzfbxzgaeielhmegau"
+
+[functions.gmail-callback]
+verify_jwt = false
+
+[functions.ai-insights]
+verify_jwt = true
+
+[functions.monthly-ai-report]
+verify_jwt = false
+
+[functions.export-user-data]
+verify_jwt = true
+
+[functions.privacy-settings]
+verify_jwt = true
+
+[functions.delete-user-account]
+verify_jwt = true
+
+[functions.get-usage-analytics]
+verify_jwt = true
+
+[functions.save-chat-feedback]
+verify_jwt = true
+
+[functions.generate-proactive-tip]
+verify_jwt = true

@@ -1,0 +1,185 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Subguard Design System - Subscription Dashboard */
+
+@layer base {
+  :root {
+    /* Core background and foreground */
+    --background: 240 10% 96%; /* zinc-50 equivalent */
+    --foreground: 240 10% 9%; /* zinc-900 equivalent */
+
+    /* Card and surface colors */
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 9%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 10% 9%;
+
+    /* Primary brand colors - using neon green from logo */
+    --primary: 81 85% 45%; /* softer, more professional green */
+    --primary-foreground: 220 13% 18%; /* dark charcoal */
+    --primary-text: 81 100% 25%; /* darker green for readable text */
+    --primary-emphasis: 81 100% 40%; /* medium green for headings */
+
+    /* Secondary using cooler slate palette */
+    --secondary: 210 17% 95%; /* slate-100 */
+    --secondary-foreground: 220 13% 18%;
+
+    /* Muted colors with green undertones */
+    --muted: 210 17% 95%;
+    --muted-foreground: 215 16% 47%; /* slate-500 */
+
+    /* Accent colors with green theme */
+    --accent: 81 85% 50%; /* softer green accent to match new primary */
+    --accent-foreground: 220 13% 18%;
+
+    /* Status colors */
+    --success: 142 76% 36%; /* emerald-600 */
+    --success-foreground: 0 0% 100%;
+    
+    --warning: 48 96% 53%; /* yellow-400 */
+    --warning-foreground: 240 10% 9%;
+    
+    --destructive: 0 84% 60%; /* red-500 */
+    --destructive-foreground: 0 0% 100%;
+
+    /* Border and input with cooler tones */
+    --border: 210 16% 88%; /* slate-200 */
+    --input: 210 16% 88%;
+    --ring: 81 85% 45%; /* match new primary */
+
+    /* Glass effect variables with green tint */
+    --glass-bg: rgba(255, 255, 255, 0.9);
+    --glass-border: rgba(196, 255, 0, 0.2); /* subtle green tint */
+    
+    /* Gradients with softer green theme */
+    --gradient-primary: linear-gradient(135deg, hsl(81 85% 45%), hsl(81 85% 50%)); /* softer green gradient */
+    --gradient-card: linear-gradient(180deg, hsl(0 0% 100%), hsl(210 17% 97%));
+    --gradient-success: linear-gradient(135deg, hsl(81 85% 50%), hsl(142 76% 36%));
+    
+    /* Shadows */
+    --shadow-glass: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --shadow-card: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+    --shadow-elevated: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+
+    --radius: 0.5rem;
+
+    --sidebar-background: 210 17% 97%; /* cooler light background */
+
+    --sidebar-foreground: 220 13% 18%; /* charcoal foreground */
+
+    --sidebar-primary: 81 85% 45%; /* softer green to match new primary */
+
+    --sidebar-primary-foreground: 220 13% 18%; /* charcoal text */
+
+    --sidebar-accent: 81 100% 95%; /* very light green accent */
+
+    --sidebar-accent-foreground: 220 13% 18%; /* charcoal text */
+
+    --sidebar-border: 210 16% 88%; /* slate border */
+
+    --sidebar-ring: 81 85% 45%; /* softer green ring to match new primary */
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 81 85% 55%; /* softer green for dark mode */
+    --primary-foreground: 220 13% 18%; /* dark charcoal */
+    --primary-text: 81 100% 80%; /* lighter green for readable text in dark mode */
+    --primary-emphasis: 81 100% 70%; /* medium green for headings in dark mode */
+
+    --secondary: 220 13% 18%; /* charcoal secondary */
+    --secondary-foreground: 81 100% 95%; /* very light green */
+
+    --muted: 220 13% 18%;
+    --muted-foreground: 215 16% 65%; /* lighter slate */
+
+    --accent: 81 85% 50%; /* softer green accent to match new primary */
+    --accent-foreground: 220 13% 18%; /* charcoal text */
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 220 13% 20%; /* darker charcoal border */
+    --input: 220 13% 20%;
+    --ring: 81 85% 55%; /* match new primary for dark mode */
+    --sidebar-background: 220 13% 13%; /* deep charcoal background */
+    --sidebar-foreground: 81 100% 95%; /* very light green text */
+    --sidebar-primary: 81 85% 55%; /* softer green to match new primary */
+    --sidebar-primary-foreground: 220 13% 13%; /* deep charcoal text */
+    --sidebar-accent: 220 13% 18%; /* charcoal accent */
+    --sidebar-accent-foreground: 81 100% 95%; /* light green text */
+    --sidebar-border: 220 13% 18%; /* charcoal border */
+    --sidebar-ring: 81 85% 55%; /* softer green ring */
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+}
+
+@layer components {
+  /* Glass morphism effect */
+  .glass {
+    backdrop-filter: saturate(180%) blur(10px);
+    background: var(--glass-bg);
+  }
+  
+  /* Card gradient effect */
+  .gradient-card {
+    background: var(--gradient-card);
+  }
+  
+  /* Custom scrollbar */
+  .scroll-smooth::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  
+  .scroll-smooth::-webkit-scrollbar-thumb {
+    background: hsl(var(--border));
+    border-radius: 999px;
+  }
+  
+  .scroll-smooth::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  /* Touch-friendly utilities */
+  .touch-target {
+    @apply min-h-[40px] touch-manipulation;
+  }
+  
+  .mobile-scroll {
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-y: contain;
+  }
+
+  /* Mobile input optimization - prevent iOS zoom */
+  input, select, textarea {
+    font-size: 16px;
+  }
+  
+  @media (min-width: 640px) {
+    input, select, textarea {
+      font-size: 0.875rem; /* text-sm */
+    }
+  }
+}
